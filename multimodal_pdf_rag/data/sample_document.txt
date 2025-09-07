@@ -1,0 +1,45 @@
+# Sample Technical Document
+
+## Introduction
+
+This is a sample technical document to demonstrate the capabilities of the Multimodal PDF RAG system. The system can process various types of content including text, tables, and images.
+
+## Key Features
+
+### 1. Document Processing
+- Automatic document type detection
+- Structure-aware chunking
+- Multimodal content handling
+
+### 2. Hierarchical Chunking
+- Parent chunks for context preservation
+- Child chunks for precise retrieval
+- Special handling for tables and images
+
+### 3. Agent System
+- Research agents for information retrieval
+- Analysis agents for content analysis
+- Response agents for answer generation
+
+## Code Example
+
+```python
+def process_document(file_path: str):
+    """Process a document through the RAG pipeline"""
+    processor = DocumentProcessor()
+    elements = processor.process_document(file_path)
+    return elements
+```
+
+## Data Table
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Text Processing | Handles plain text content | ✅ Active |
+| Table Processing | Extracts and processes tables | ✅ Active |
+| Image Processing | Analyzes visual content | ✅ Active |
+| Agent System | CrewAI agents for analysis | ✅ Active |
+
+## Conclusion
+
+This system provides comprehensive document analysis capabilities with advanced AI agents and multimodal processing.
