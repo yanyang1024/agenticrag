@@ -1,7 +1,16 @@
 # Core RAG and AI frameworks
 crewai>=0.50.0
-openai>=1.12.0
-pymilvus>=2.3.0
+
+# Local LLM and Embedding Models
+modelscope>=1.9.0
+FlagEmbedding>=1.2.0
+transformers>=4.30.0
+torch>=2.0.0
+torchvision>=0.15.0
+accelerate>=0.20.0
+
+# Local Vector Database
+chromadb>=0.4.0
 
 # Document processing
 unstructured[pdf]>=0.10.0
@@ -10,22 +19,15 @@ pdfplumber>=0.9.0
 python-docx>=0.8.11
 python-pptx>=0.6.21
 
-# Image processing and multimodal
+# Image processing
 pillow>=10.0.0
 opencv-python>=4.8.0
-transformers>=4.30.0
-torch>=2.0.0
-torchvision>=0.15.0
 
 # Text processing and chunking
 llama-index>=0.9.0
 sentence-transformers>=2.2.0
 nltk>=3.8.0
 spacy>=3.6.0
-
-# Vector database and embeddings
-chromadb>=0.4.0
-faiss-cpu>=1.7.4
 
 # Utilities
 python-dotenv>=1.0.0
@@ -40,3 +42,8 @@ loguru>=0.7.0
 pytest>=7.4.0
 black>=23.0.0
 flake8>=6.0.0
+
+# Additional dependencies for local models
+safetensors>=0.3.0
+tokenizers>=0.13.0
+protobuf>=3.20.0

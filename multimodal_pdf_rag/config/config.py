@@ -5,24 +5,26 @@ from typing import Dict, Any
 load_dotenv()
 
 class Config:
-    """Configuration class for Multimodal PDF RAG system"""
+    """Configuration class for Local Multimodal PDF RAG system"""
     
-    # API Keys
-    OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+    # Local Model Configuration
+    LLM_MODEL_NAME = "Qwen/Qwen3-0.6B"
+    EMBEDDING_MODEL_NAME = "BAAI/bge-m3"
     
-    # LLM Configuration
-    LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
-    EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
-    EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIMENSION", "1536"))
+    # Model Settings
+    USE_FP16 = True  # Use FP16 for faster computation
+    DEVICE_MAP = "auto"  # Auto device mapping for GPU/CPU
+    TORCH_DTYPE = "auto"
     
-    # Milvus Configuration
-    MILVUS_HOST = os.getenv("MILVUS_HOST", "localhost")
-    MILVUS_PORT = int(os.getenv("MILVUS_PORT", "19530"))
-    COLLECTION_NAME = os.getenv("MILVUS_COLLECTION_NAME", "multimodal_pdf_rag")
+    # Local Vector Database Configuration (ChromaDB)
+    VECTOR_DB_TYPE = "chromadb"  # Use ChromaDB instead of Milvus
+    CHROMA_PERSIST_DIRECTORY = os.getenv("CHROMA_PERSIST_DIRECTORY", "./chroma_db")
+    COLLECTION_NAME = os.getenv("COLLECTION_NAME", "multimodal_pdf_rag")
     
     # Document Processing Configuration
     DATA_DIR = os.getenv("DATA_DIR", "data")
     OUTPUT_DIR = os.getenv("OUTPUT_DIR", "outputs")
+    MODEL_CACHE_DIR = os.getenv("MODEL_CACHE_DIR", "./model_cache")
     
     # Chunking Configuration
     CHUNK_CONFIGS = {
@@ -46,11 +48,24 @@ class Config:
     
     # Search Configuration
     SEARCH_LIMIT = 5
-    SEARCH_PARAMS = {"metric_type": "L2", "params": {"nprobe": 10}}
+    SIMILARITY_THRESHOLD = 0.7
+    
+    # BGE-M3 Configuration
+    BGE_BATCH_SIZE = 12
+    BGE_MAX_LENGTH = 8192
+    
+    # Qwen3 Configuration
+    QWEN_MAX_NEW_TOKENS = 2048
+    QWEN_TEMPERATURE = 0.7
+    QWEN_TOP_P = 0.9
     
     # Logging
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
     LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    
+    # Performance Settings
+    ENABLE_GPU = os.getenv("ENABLE_GPU", "true").lower() == "true"
+    MAX_WORKERS = int(os.getenv("MAX_WORKERS", "4"))
 
 # Global config instance
 config = Config()

@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Multimodal PDF RAG System Setup Script
+# Local Multimodal PDF RAG System Setup Script
 
-echo "🚀 Setting up Multimodal PDF RAG System..."
+echo "🚀 Setting up Local Multimodal PDF RAG System..."
 
 # Check if Python 3.10+ is installed
 python_version=$(python3 --version 2>&1 | awk '{print $2}' | cut -d. -f1,2)
@@ -27,37 +27,42 @@ pip install -r requirements.txt
 
 # Create necessary directories
 echo "📁 Creating directories..."
-mkdir -p data outputs logs
+mkdir -p data outputs logs model_cache chroma_db
 
 # Copy environment file if it doesn't exist
 if [ ! -f .env ]; then
     echo "⚙️ Creating .env file from template..."
     cp .env.example .env
-    echo "📝 Please edit .env file with your API keys and configuration"
+    echo "📝 Please edit .env file with your configuration if needed"
 fi
 
-# Start Milvus services
-echo "🐳 Starting Milvus services..."
-docker-compose up -d
-
-# Wait for services to be ready
-echo "⏳ Waiting for services to be ready..."
-sleep 30
-
-# Check if Milvus is running
-if docker ps | grep -q milvus-standalone; then
-    echo "✅ Milvus is running"
-else
-    echo "❌ Milvus failed to start. Please check docker-compose logs"
-    exit 1
-fi
+# Check GPU availability
+echo "🔍 Checking GPU availability..."
+python3 -c "
+import torch
+if torch.cuda.is_available():
+    print(f'✅ GPU available: {torch.cuda.get_device_name(0)}')
+    print(f'   CUDA version: {torch.version.cuda}')
+    print(f'   GPU memory: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB')
+else:
+    print('⚠️ GPU not available, will use CPU')
+"
 
 echo ""
 echo "🎉 Setup completed successfully!"
 echo ""
-echo "Next steps:"
-echo "1. Edit .env file with your OpenAI API key"
-echo "2. Add PDF files to the 'data' directory"
-echo "3. Run: python main.py"
+echo "System Configuration:"
+echo "  📚 LLM Model: Qwen/Qwen3-0.6B"
+echo "  🧠 Embedding Model: BAAI/bge-m3"
+echo "  💾 Vector Database: ChromaDB (Local)"
+echo "  📁 Data Directory: data/"
+echo "  💾 Model Cache: model_cache/"
+echo "  🗄️ Vector DB: chroma_db/"
 echo ""
+echo "Next steps:"
+echo "1. Add PDF files to the 'data' directory"
+echo "2. Run: python main.py"
+echo "3. The system will automatically download models on first run"
+echo ""
+echo "Note: First run may take longer due to model downloading"
 echo "For more information, see README.md"

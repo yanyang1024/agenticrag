@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Multimodal PDF RAG System
+Local Multimodal PDF RAG System
 A sophisticated RAG system for processing PDF documents with text, tables, and images
+Using local models: Qwen3-0.6B and BGE-M3
 """
 
 import os
@@ -17,16 +18,16 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from config.config import config
 from models.document_models import QueryRequest, QueryResponse
-from tasks.document_flows import DocumentIngestionFlow, QueryProcessingFlow
-from tools.vector_database import VectorDatabase
+from tasks.local_document_flows import LocalDocumentIngestionFlow, LocalQueryProcessingFlow
+from tools.local_vector_database import LocalVectorDatabase
 
-class MultimodalPDFRAG:
-    """Main application class for Multimodal PDF RAG system"""
+class LocalMultimodalPDFRAG:
+    """Main application class for Local Multimodal PDF RAG system"""
     
     def __init__(self):
-        self.vector_db = VectorDatabase()
-        self.ingestion_flow = DocumentIngestionFlow()
-        self.query_flow = QueryProcessingFlow()
+        self.vector_db = LocalVectorDatabase()
+        self.ingestion_flow = LocalDocumentIngestionFlow()
+        self.query_flow = LocalQueryProcessingFlow()
         
         # Setup logging
         logger.remove()
@@ -36,7 +37,7 @@ class MultimodalPDFRAG:
             format="<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
         )
         logger.add(
-            "logs/rag_system.log",
+            "logs/local_rag_system.log",
             level=config.LOG_LEVEL,
             format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
             rotation="10 MB",
@@ -45,20 +46,21 @@ class MultimodalPDFRAG:
     
     def setup_system(self):
         """Setup the system and ensure database is ready"""
-        logger.info("Setting up Multimodal PDF RAG system")
+        logger.info("Setting up Local Multimodal PDF RAG system")
         
         try:
             # Create necessary directories
             os.makedirs(config.DATA_DIR, exist_ok=True)
             os.makedirs(config.OUTPUT_DIR, exist_ok=True)
             os.makedirs("logs", exist_ok=True)
+            os.makedirs(config.MODEL_CACHE_DIR, exist_ok=True)
+            os.makedirs(config.CHROMA_PERSIST_DIRECTORY, exist_ok=True)
             
-            # Initialize vector database
+            # Initialize local vector database
             self.vector_db.connect()
             self.vector_db.create_collection()
-            self.vector_db.load_collection()
             
-            logger.info("System setup completed successfully")
+            logger.info("Local system setup completed successfully")
             return True
             
         except Exception as e:
@@ -73,7 +75,11 @@ class MultimodalPDFRAG:
                 "status": "ready" if stats.get("row_count", 0) > 0 else "empty",
                 "collection_stats": stats,
                 "data_directory": config.DATA_DIR,
-                "output_directory": config.OUTPUT_DIR
+                "output_directory": config.OUTPUT_DIR,
+                "model_cache_directory": config.MODEL_CACHE_DIR,
+                "vector_db_directory": config.CHROMA_PERSIST_DIRECTORY,
+                "llm_model": config.LLM_MODEL_NAME,
+                "embedding_model": config.EMBEDDING_MODEL_NAME
             }
         except Exception as e:
             logger.error(f"Error checking system status: {e}")
@@ -228,17 +234,23 @@ class MultimodalPDFRAG:
     
     def interactive_mode(self):
         """Run interactive mode for user queries"""
-        print("\n🤖 Welcome to Multimodal PDF RAG System!")
-        print("=" * 50)
+        print("\n🤖 Welcome to Local Multimodal PDF RAG System!")
+        print("=" * 60)
+        print("Using Local Models:")
+        print(f"  📚 LLM: {config.LLM_MODEL_NAME}")
+        print(f"  🧠 Embedding: {config.EMBEDDING_MODEL_NAME}")
+        print(f"  💾 Vector DB: ChromaDB (Local)")
+        print("=" * 60)
         
         while True:
             print("\nWhat would you like to do?")
             print("1. 📄 Process documents")
             print("2. 💬 Ask a question")
             print("3. 📊 Check system status")
-            print("4. 🚪 Exit")
+            print("4. 🔄 Reset database")
+            print("5. 🚪 Exit")
             
-            choice = input("\nEnter your choice (1-4): ").strip()
+            choice = input("\nEnter your choice (1-5): ").strip()
             
             if choice == "1":
                 print("\n📄 Processing documents...")
@@ -265,19 +277,30 @@ class MultimodalPDFRAG:
                     stats = status['collection_stats']
                     print(f"📚 Documents in database: {stats.get('row_count', 0)}")
                     print(f"🗂️ Collection: {stats.get('collection_name', 'N/A')}")
+                    print(f"💾 Vector DB Directory: {status.get('vector_db_directory', 'N/A')}")
+                    print(f"🧠 Model Cache: {status.get('model_cache_directory', 'N/A')}")
             
             elif choice == "4":
+                confirm = input("\n⚠️ Are you sure you want to reset the database? (y/n): ").strip().lower()
+                if confirm == 'y':
+                    try:
+                        self.vector_db.reset_collection()
+                        print("✅ Database reset successfully")
+                    except Exception as e:
+                        print(f"❌ Error resetting database: {e}")
+            
+            elif choice == "5":
                 print("\n👋 Goodbye!")
                 break
             
             else:
-                print("❌ Invalid choice. Please enter 1-4.")
+                print("❌ Invalid choice. Please enter 1-5.")
 
 def main():
     """Main application entry point"""
     try:
         # Initialize system
-        rag_system = MultimodalPDFRAG()
+        rag_system = LocalMultimodalPDFRAG()
         
         # Setup system
         if not rag_system.setup_system():
