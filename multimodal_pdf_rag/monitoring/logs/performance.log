@@ -1,0 +1,12 @@
+2025-09-08 01:12:57.583 | INFO | PERF | Model TestModel | Time: 1.500s | Tokens/s: 200.0 | Memory: 256.0MB
+2025-09-08 01:12:57.583 | INFO | PERF | Pipeline test_pipeline | Time: 3.000s | Throughput: 0.0 items/s
+2025-09-08 01:13:55.212 | INFO | PERF | Model TestModel | Time: 1.500s | Tokens/s: 200.0 | Memory: 256.0MB
+2025-09-08 01:13:55.213 | INFO | PERF | Pipeline test_pipeline | Time: 3.000s | Throughput: 0.0 items/s
+2025-09-08 01:14:21.402 | INFO | PERF | Model TestModel | Time: 1.500s | Tokens/s: 200.0 | Memory: 256.0MB
+2025-09-08 01:14:21.402 | INFO | PERF | Pipeline test_pipeline | Time: 3.000s | Throughput: 0.0 items/s
+2025-09-08 01:14:39.294 | INFO | PERF | Model TestModel | Time: 1.500s | Tokens/s: 200.0 | Memory: 256.0MB
+2025-09-08 01:14:39.294 | INFO | PERF | Pipeline test_pipeline | Time: 3.000s | Throughput: 0.0 items/s
+2025-09-08 01:15:06.569 | INFO | PERF | Model TestModel | Time: 1.500s | Tokens/s: 200.0 | Memory: 256.0MB
+2025-09-08 01:15:06.569 | INFO | PERF | Pipeline test_pipeline | Time: 3.000s | Throughput: 0.0 items/s
+2025-09-08 01:16:23.021 | INFO | PERF | Model TestModel | Time: 1.500s | Tokens/s: 200.0 | Memory: 256.0MB
+2025-09-08 01:16:23.022 | INFO | PERF | Pipeline test_pipeline | Time: 3.000s | Throughput: 0.0 items/s

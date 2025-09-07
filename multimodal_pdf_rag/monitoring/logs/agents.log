@@ -1,0 +1,11 @@
+2025-09-08 01:12:57.544 | INFO | AGENT | b605c39d-0660-4478-afc4-9b922e132621 | TestAgent | Input: 50 tokens | Output: 100 tokens | Time: 1.000s
+2025-09-08 01:13:55.173 | INFO | AGENT | ce5e02a5-ca60-46ec-b1cf-4b12c5932ff1 | TestAgent | Input: 50 tokens | Output: 100 tokens | Time: 1.000s
+2025-09-08 01:13:55.250 | INFO | AGENT_EXEC | Started conversation flow 08601c85-5b8f-4c87-b30c-c11fab0c76dc | Input: 测试查询...
+2025-09-08 01:14:21.381 | INFO | AGENT | 0a1d540b-343e-43a7-b4e3-d1ef79e66deb | TestAgent | Input: 50 tokens | Output: 100 tokens | Time: 1.000s
+2025-09-08 01:14:39.267 | INFO | AGENT | 4a0fe00f-dff4-4ff2-8713-e5c6d649c889 | TestAgent | Input: 50 tokens | Output: 100 tokens | Time: 1.000s
+2025-09-08 01:15:06.537 | INFO | AGENT | 8e997b76-fe4e-4f8c-ad9e-c77c7682a5f7 | TestAgent | Input: 50 tokens | Output: 100 tokens | Time: 1.000s
+2025-09-08 01:16:22.990 | INFO | AGENT | eb4978ee-abd2-4519-92fa-404eef761b3b | TestAgent | Input: 50 tokens | Output: 100 tokens | Time: 1.000s
+2025-09-08 01:16:23.033 | INFO | AGENT_EXEC | Started conversation flow 661703fb-3cf9-45f0-8c8b-c1e6c49324a1 | Input: 测试查询...
+2025-09-08 01:16:23.033 | INFO | AGENT_EXEC | c7e390d2-3b02-4cb7-a056-1ce9b23d8a1a | Started TestAgent execution | Task: 测试任务...
+2025-09-08 01:16:23.033 | INFO | AGENT_EXEC | c7e390d2-3b02-4cb7-a056-1ce9b23d8a1a | Completed in 2.500s | Tools: []
+2025-09-08 01:16:23.034 | INFO | AGENT_EXEC | Completed conversation flow 661703fb-3cf9-45f0-8c8b-c1e6c49324a1 | Duration: 0.001s | Status: completed
